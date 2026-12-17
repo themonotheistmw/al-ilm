@@ -129,13 +129,15 @@ function reader(box,p,html){
  save('last',p.slug);progress.value=previous;
  window.onscroll=()=>{if(text.getBoundingClientRect().top<160){progress.value=pos();save(key,progress.value)}};
 }
+function reel(p){return p.kind==='video'&&/^https:\/\/www\.facebook\.com\/reel\/[0-9]+\/$/.test(p.facebook||'')}
 async function detail(p,token){
  const box=$('reading');box.hidden=false;box.dir='auto';box.lang=p.language;
  $('heading').textContent=p.title;document.title=p.title+' · Al Ilm';
- if(p.slug==='mohsin-khan')link(box,t[5]+' · Mohsin Khan','#about');else link(box,t[30],'#books');
+ if(p.slug==='mohsin-khan')link(box,t[5]+' · Mohsin Khan','#about');else link(box,t[30],p.kind==='video'?'#video':'#books');
  if(p.cover){const img=node(box,'img',undefined,'cover');img.src=local(p.cover);img.alt=''}
- for(const value of [p.subtitle,[p.author,p.edition,p.publication_details,p.category].filter(Boolean).join(' · '),p.description])if(value)node(box,'p',value);
- const controls=node(box,'div',undefined,'controls');saveButton(controls,p);
+ for(const value of [p.subtitle,[p.author,p.edition,p.publication_details,p.category,p.duration].filter(Boolean).join(' · '),reel(p)?p.description.split('\n')[0]:p.description])if(value)node(box,'p',value);
+ const controls=node(box,'div',undefined,'controls');if(reel(p))link(controls,t[50]+' · Facebook ↗',p.facebook);
+ saveButton(controls,p);
  button(controls,t[24],async e=>{const b=e.currentTarget;try{if(navigator.share)await navigator.share({title:p.title,url:location.href});else{await navigator.clipboard.writeText(location.href);b.textContent=t[56]}}catch(err){if(err.name!=='AbortError')prompt(t[25],location.href)}});
  if(p.purchase&&/^https?:\/\//.test(p.purchase))link(controls,t[27],p.purchase);
  for(const [k,n] of [['contents',51],['preview',53]])if(p[k]){const d=node(box,'details');node(d,'summary',t[n]);node(d,'p',p[k])}
@@ -174,6 +176,14 @@ function render(){
  $('home').hidden=hash.startsWith('p/');
  if(hash.startsWith('p/')){const p=data.items.find(x=>x.slug===hash.slice(2));if(p)detail(p,view);else{$('heading').textContent=t[17]}return}
  $('heading').textContent=term?t[49]:page==='books'?t[9]:t[tabs.indexOf(page)];
+ const pick=data.items.find(reel);
+ if(pick&&(!hash||page==='about'||hash==='home')&&!term&&!lang&&!subject){
+ const panel=node(page==='about'?$('profile'):$('resume'),'aside',undefined,'selection');
+ if(page!=='about')$('resume').hidden=false;
+ node(panel,'small',t[4]+' · Facebook · '+pick.duration);
+ const title=link(panel,pick.title,'#p/'+pick.slug);title.lang='ur';title.dir='rtl';
+ node(panel,'small',pick.author,'credit').dir='rtl';
+ }
  if(page==='about'){
  const p=data.profile;const box=$('profile');
  if(!p){box.textContent=t[20];return}
@@ -184,6 +194,7 @@ function render(){
  const el=node(box,verse?'blockquote':'p',part);el.dir='auto';if(verse)el.lang='ur';
  }
  for(const k of ['education','academic_interests','contributions','research_interests'])if(p[k])node(box,k==='name'?'h3':'p',p[k]);
+ if(box.querySelector('.selection'))box.append(box.querySelector('.selection'));
  if(p.contact)link(node(box,'p'),p.contact,'mailto:'+p.contact);
  for(const a of (p.official_links||'').split(/\r?\n/))if(a.startsWith('https://'))link(node(box,'p'),a.startsWith('https://www.facebook.com/')?'Facebook ↗':a,a);
  return;
