@@ -597,3 +597,8 @@ html[dir=rtl] .nav-links a{text-align:start}
 .selection{width:100%;display:grid;justify-items:center;text-align:center;gap:6px;margin:1rem auto}
 #resume .selection a,.selection a[lang=ur]{font:1.08rem/2.6 'Noto Nastaliq Urdu',serif;padding:.5rem 1rem}
 .selection .credit{font-size:1rem}
+.picks{display:grid;width:100%;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:12px;margin:1rem auto}
+#resume .picks a,.picks a{display:flex;flex-direction:column;justify-content:center;text-align:center;gap:6px;background:var(--paper);color:var(--ink);padding:14px;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:6px;text-decoration:none}
+.picks a:hover span{text-decoration:underline}
+.picks span,#reading[lang=ur] p,.card[lang=ur] .abstract,#results .card[lang=ur] h3{font-family:'Noto Nastaliq Urdu',serif;line-height:2.6}
+.card .abstract{font-size:.98rem;margin-bottom:1rem}
