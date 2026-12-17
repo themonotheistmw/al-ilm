@@ -587,3 +587,10 @@ html[dir=rtl] .nav-links a{text-align:start}
 @media(max-width:700px){.hero{padding:36px 16px}.hero .subtitle{font-size:1rem}#library{padding:26px 0}#filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}#filters input,#sort{grid-column:1/-1}#filters select{width:100%;min-width:0;font-size:14px}#sections a,.controls button,#reading button{padding:6px 10px;font-size:.92rem}#reading .sticky{position:static}#player audio{order:3;width:100%;flex-basis:100%}.hero-actions{gap:12px}#sections{gap:6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .hit{background:#ebcf88;color:#172748}#reading .text :is(h1,h2,h3,p,li){scroll-margin-top:185px}
+#results:has(.card:lang(ur):nth-child(2):last-child){max-width:900px;margin-inline:auto;grid-template-columns:repeat(auto-fit,minmax(min(100%,325px),1fr))}
+#results .card[lang=ur]{text-align:center;font-family:"Noto Nastaliq Urdu",serif;line-height:2.4}
+#results .card[lang=ur] h3{line-height:2.2;font-size:1.6rem}
+#results .card[lang=ur] a>img{height:auto;width:min(225px,85%);border:5px double #ba985a;box-shadow:0 8px 20px #0e244324;transition:transform .2s}
+#results .card a:hover>img{transform:translateY(-3px)}
+#results .card .controls{justify-content:center;flex-wrap:wrap}
+#results .card .controls a{background:#14264f;color:#fff4d8;border-radius:7px;padding:5px 14px;text-decoration:none}

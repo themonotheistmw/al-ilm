@@ -164,7 +164,7 @@ function render(){
  $('status').textContent='';$('reading').hidden=true;$('more').hidden=true;$('resume').hidden=true;
  $('filters').hidden=page==='about'||hash.startsWith('p/');
  $('home').hidden=hash.startsWith('p/');
- if(hash.startsWith('p/')){const p=data.items.find(x=>x.slug===hash.slice(2));if(p)detail(p,view);else{$('heading').textContent=t[17]}return}
+ if(hash.startsWith('p/')){const p=data.items.find(x=>x.slug===hash.slice(2));if(p?.web){location.replace(local(p.web));return}if(p)detail(p,view);else{$('heading').textContent=t[17]}return}
  $('heading').textContent=term?t[49]:page==='books'?t[9]:t[tabs.indexOf(page)];
  if(page==='about'){
  const p=data.profile;const box=$('profile');
@@ -183,7 +183,7 @@ function render(){
  if(lang&&p.language!==lang||subject&&subject!==p.category)return false;
  if(page==='saved'&&!saved.has(p.slug))return false;
  if(hash==='urdu'&&p.language!=='ur')return false;
- if(term)return normalized([p.title,p.subtitle,p.author,p.description,p.category,p.series,p.preview].join(' ')).includes(term);
+ if(term)return normalized([p.title,p.subtitle,p.author,p.description,p.category,p.series,p.preview,...(p.toc||[]).map(row=>row[1])].join(' ')).includes(term);
  return page==='saved'||page==='all'||hash==='urdu'||groups[page]?.includes(p.kind);
  });
  const sort=$('sort').value;
@@ -191,10 +191,11 @@ function render(){
  if(!items.length)$('status').textContent=term||subject||lang?t[18]:page==='saved'?t[19]:t[17];
  for(const p of items.slice(0,limit)){
  const card=node($('results'),'article',undefined,'card');card.dir='auto';card.lang=p.language;
- if(p.cover){const img=node(card,'img');img.alt='';img.src=local(p.cover);img.loading='lazy'}
+ const dest=p.web?local(p.web):'#p/'+p.slug;
+ if(p.cover){const img=node(link(card,'',dest),'img');img.alt=p.title;img.src=local(p.cover);img.loading='lazy'}
  node(card,'small',[p.category,p.series,p.published?new Date(p.published).toLocaleDateString(language):''].filter(Boolean).join(' · '));
- link(node(card,'h3'),p.title,'#p/'+p.slug);node(card,'p',p.author||p.subtitle||'');
- const tools=node(card,'div',undefined,'controls');saveButton(tools,p);
+ link(node(card,'h3'),p.title,dest);if(p.web)node(card,'p',p.subtitle);node(card,'p',p.author||p.subtitle||'');
+ const tools=node(card,'div',undefined,'controls');if(p.web){link(tools,({ur:'مطالعہ کریں',en:'Read online',ar:'اقرأ الآن'})[language],dest);link(tools,({ur:'فہرست',en:'Contents',ar:'الفهرس'})[language],dest+'#contents')}saveButton(tools,p);
  if(p.kind==='audio'&&p.file&&['download','read'].includes(p.access))button(tools,t[29],()=>play(p,card));
  }
  $('more').hidden=items.length<=limit;
