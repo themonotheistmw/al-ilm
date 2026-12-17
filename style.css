@@ -587,18 +587,3 @@ html[dir=rtl] .nav-links a{text-align:start}
 @media(max-width:700px){.hero{padding:36px 16px}.hero .subtitle{font-size:1rem}#library{padding:26px 0}#filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}#filters input,#sort{grid-column:1/-1}#filters select{width:100%;min-width:0;font-size:14px}#sections a,.controls button,#reading button{padding:6px 10px;font-size:.92rem}#reading .sticky{position:static}#player audio{order:3;width:100%;flex-basis:100%}.hero-actions{gap:12px}#sections{gap:6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .hit{background:#ebcf88;color:#172748}#reading .text :is(h1,h2,h3,p,li){scroll-margin-top:185px}
-#writer:not([hidden]){display:inline-flex;align-items:center;gap:16px;text-align:start;margin:18px auto 8px;color:#fff8e6;font:600 1.65rem Georgia,serif}
-#writer img{border-radius:50%;border:2px solid #d6b779;object-fit:cover}
-#writer small{display:block;font:500 .92rem/1.9 sans-serif;color:#efd597}
-#profile{text-align:center;max-width:680px;margin:auto}
-#profile .art{width:min(100%,300px);border-radius:8px;margin:1rem auto}
-#profile h3{font-size:2rem}
-#profile blockquote{font:1.15rem/2.8 'Noto Nastaliq Urdu',serif;padding:1em 0;margin:1em 0;border-block:1px solid #b69758}
-.selection{width:100%;display:grid;justify-items:center;text-align:center;gap:6px;margin:1rem auto}
-#resume .selection a,.selection a[lang=ur]{font:1.08rem/2.6 'Noto Nastaliq Urdu',serif;padding:.5rem 1rem}
-.selection .credit{font-size:1rem}
-.picks{display:grid;width:100%;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:12px;margin:1rem auto}
-#resume .picks a,.picks a{display:flex;flex-direction:column;justify-content:center;text-align:center;gap:6px;background:var(--paper);color:var(--ink);padding:14px;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:6px;text-decoration:none}
-.picks a:hover span{text-decoration:underline}
-.picks span,#reading[lang=ur] p,.card[lang=ur] .abstract,#results .card[lang=ur] h3{font-family:'Noto Nastaliq Urdu',serif;line-height:2.6}
-.card .abstract{font-size:.98rem;margin-bottom:1rem}

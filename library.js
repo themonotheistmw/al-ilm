@@ -129,16 +129,13 @@ function reader(box,p,html){
  save('last',p.slug);progress.value=previous;
  window.onscroll=()=>{if(text.getBoundingClientRect().top<160){progress.value=pos();save(key,progress.value)}};
 }
-function reel(p){return p.kind==='video'&&/^https:\/\/www\.facebook\.com\/reel\/[0-9]+\/$/.test(p.facebook||'')}
-function social(p){return reel(p)||/^https:\/\/www\.facebook\.com\/photo\/\?fbid=[0-9]+$/.test(p.facebook||'')}
 async function detail(p,token){
  const box=$('reading');box.hidden=false;box.dir='auto';box.lang=p.language;
  $('heading').textContent=p.title;document.title=p.title+' · Al Ilm';
- if(p.slug==='mohsin-khan')link(box,t[5]+' · Mohsin Khan','#about');else link(box,t[30],p.kind==='video'?'#video':p.kind==='reflection'?'#articles':'#books');
+ link(box,t[30],'#books');
  if(p.cover){const img=node(box,'img',undefined,'cover');img.src=local(p.cover);img.alt=''}
- for(const value of [p.subtitle,[p.author,p.edition,p.publication_details,p.category,p.duration].filter(Boolean).join(' · '),social(p)?p.description.split('\n')[0]:p.description])if(value)node(box,'p',value);
- const controls=node(box,'div',undefined,'controls');if(social(p))link(controls,(reel(p)?t[50]:({en:'Original post',ur:'اصل پوسٹ',ar:'المنشور الأصلي'})[language])+' · Facebook ↗',p.facebook);
- saveButton(controls,p);
+ for(const value of [p.subtitle,[p.author,p.edition,p.publication_details,p.category].filter(Boolean).join(' · '),p.description])if(value)node(box,'p',value);
+ const controls=node(box,'div',undefined,'controls');saveButton(controls,p);
  button(controls,t[24],async e=>{const b=e.currentTarget;try{if(navigator.share)await navigator.share({title:p.title,url:location.href});else{await navigator.clipboard.writeText(location.href);b.textContent=t[56]}}catch(err){if(err.name!=='AbortError')prompt(t[25],location.href)}});
  if(p.purchase&&/^https?:\/\//.test(p.purchase))link(controls,t[27],p.purchase);
  for(const [k,n] of [['contents',51],['preview',53]])if(p[k]){const d=node(box,'details');node(d,'summary',t[n]);node(d,'p',p[k])}
@@ -160,15 +157,7 @@ async function detail(p,token){
 }
 function render(){
  if(!data)return;
- view++;window.onscroll=null;const writer=$('writer'),profile=data.profile;
- writer.hidden=!profile?.name;
- if(!writer.hidden){
- writer.querySelector('small').textContent=({en:'Writer',ar:'الكاتب',ur:'مصنف'})[language];
- writer.querySelector('bdi').textContent=profile.name;
- const art=writer.querySelector('img');art.hidden=!profile.artwork;
- if(profile.artwork)art.src=local(profile.artwork);
- }
- document.title=['Al Ilm · العلم',profile?.name].filter(Boolean).join(' | ');
+ view++;window.onscroll=null;document.title='Al Ilm · العلم';
  const hash=location.hash.slice(1),page=tabs.includes(hash)?hash==='home'?'all':hash:'books';
  const term=normalized($('query').value.trim()),lang=$('language').value,subject=$('subject').value;
  for(const id of ['results','profile','reading','sections','resume'])$(id).replaceChildren();
@@ -177,36 +166,12 @@ function render(){
  $('home').hidden=hash.startsWith('p/');
  if(hash.startsWith('p/')){const p=data.items.find(x=>x.slug===hash.slice(2));if(p)detail(p,view);else{$('heading').textContent=t[17]}return}
  $('heading').textContent=term?t[49]:page==='books'?t[9]:t[tabs.indexOf(page)];
- const pick=data.items.find(p=>reel(p)&&p.duration);
- if(pick&&(!hash||page==='about'||hash==='home')&&!term&&!lang&&!subject){
- const panel=node(page==='about'?$('profile'):$('resume'),'aside',undefined,'selection');
- if(page!=='about')$('resume').hidden=false;
- node(panel,'small',t[4]+' · Facebook · '+pick.duration);
- const title=link(panel,pick.title,'#p/'+pick.slug);title.lang='ur';title.dir='rtl';
- node(panel,'small',pick.author,'credit').dir='rtl';
- }
- if((!hash||page==='about')&&!term&&!lang&&!subject){
- const picks=node(page==='about'?$('profile'):$('resume'),'nav',undefined,'picks');
- for(const [type,index] of [['manuscript',1],['reflection',2],['video',4]]){
- const item=data.items.find(p=>p.kind===type&&social(p)&&p!==pick);if(!item)continue;
- const a=link(picks,'','#p/'+item.slug);node(a,'small',t[index]);const title=node(a,'span',item.title);title.dir='rtl';title.lang='ur';
- }
- if(page!=='about'&&picks.childElementCount)$('resume').hidden=false;
- }
  if(page==='about'){
  const p=data.profile;const box=$('profile');
  if(!p){box.textContent=t[20];return}
- if(p.artwork){const img=node(box,'img',undefined,'art');img.src=local(p.artwork);img.alt='A teacher and student reading together'}
- if(p.name)node(box,'h3',p.name);
- if(p.biography)for(const part of p.biography.split('\n\n')){
- const verse=part.endsWith('— علامہ محمد اقبال، شکوہ');
- const el=node(box,verse?'blockquote':'p',part);el.dir='auto';if(verse)el.lang='ur';
- }
- for(const k of ['education','academic_interests','contributions','research_interests'])if(p[k])node(box,k==='name'?'h3':'p',p[k]);
- if(box.querySelector('.selection'))box.append(box.querySelector('.selection'));
- if(box.querySelector('.picks'))box.append(box.querySelector('.picks'));
+ for(const k of ['name','biography','education','academic_interests','contributions','research_interests'])if(p[k])node(box,k==='name'?'h3':'p',p[k]);
  if(p.contact)link(node(box,'p'),p.contact,'mailto:'+p.contact);
- for(const a of (p.official_links||'').split(/\r?\n/))if(a.startsWith('https://'))link(node(box,'p'),a.startsWith('https://www.facebook.com/')?'Facebook ↗':a,a);
+ for(const a of (p.official_links||'').split(/\r?\n/))if(a.startsWith('https://'))link(node(box,'p'),a,a);
  return;
  }
  for(const k of ['books','articles','audio','video','news','all','saved']){
@@ -219,7 +184,7 @@ function render(){
  if(page==='saved'&&!saved.has(p.slug))return false;
  if(hash==='urdu'&&p.language!=='ur')return false;
  if(term)return normalized([p.title,p.subtitle,p.author,p.description,p.category,p.series,p.preview].join(' ')).includes(term);
- return (page==='news'&&p.kind==='manuscript'&&p.slug==='firqa-bandi-ka-masla')||page==='saved'||page==='all'||hash==='urdu'||groups[page]?.includes(p.kind);
+ return page==='saved'||page==='all'||hash==='urdu'||groups[page]?.includes(p.kind);
  });
  const sort=$('sort').value;
  items.sort((a,b)=>sort==='title'?a.title.localeCompare(b.title,language):sort==='old'?String(a.published).localeCompare(b.published):Number(!!b.featured)-Number(!!a.featured)||String(b.published).localeCompare(a.published));
@@ -228,7 +193,7 @@ function render(){
  const card=node($('results'),'article',undefined,'card');card.dir='auto';card.lang=p.language;
  if(p.cover){const img=node(card,'img');img.alt='';img.src=local(p.cover);img.loading='lazy'}
  node(card,'small',[p.category,p.series,p.published?new Date(p.published).toLocaleDateString(language):''].filter(Boolean).join(' · '));
- link(node(card,'h3'),p.title,'#p/'+p.slug);node(card,'p',p.author||p.subtitle||'');if(social(p)&&p.kind!=='video')node(card,'p',p.description.split('\n')[0],'abstract');
+ link(node(card,'h3'),p.title,'#p/'+p.slug);node(card,'p',p.author||p.subtitle||'');
  const tools=node(card,'div',undefined,'controls');saveButton(tools,p);
  if(p.kind==='audio'&&p.file&&['download','read'].includes(p.access))button(tools,t[29],()=>play(p,card));
  }
