@@ -1,1 +1,29 @@
-{"schema":1,"profile":null,"categories":[],"items":[]}
+{
+  "schema": 1,
+  "profile": {
+    "name": "Mohsin Khan",
+    "official_links": "https://www.facebook.com/people/Mohsin-Farooq/100075144135030/",
+    "artwork": "/reading.jpg",
+    "biography": "Writer · محسن خان\n\nہم تو رخصت ہوئے، اَوروں نے سنبھالی دنیا\nپھر نہ کہنا ہوئی توحید سے خالی دنیا\n— علامہ محمد اقبال، شکوہ"
+  },
+  "categories": [],
+  "items": [
+    {
+      "slug": "mohsin-khan",
+      "title": "Meet the writer · Mohsin Khan",
+      "author": "Al Ilm",
+      "subtitle": "محسن خان",
+      "description": "On his Facebook page, Mohsin Khan pairs an illustration of a teacher and student reading together with a couplet from Allama Iqbal’s Shikwa. You can find the verse and the link to his page in About.",
+      "kind": "announcement",
+      "language": "en",
+      "access": "preview",
+      "cover": "/reading.jpg",
+      "published": "2026-12-17T13:29:12.425393+00:00",
+      "updated": "2026-12-17T13:29:12.425393+00:00",
+      "url": "/#p/mohsin-khan",
+      "featured": false,
+      "category": "",
+      "series": ""
+    }
+  ]
+}

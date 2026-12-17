@@ -132,7 +132,7 @@ function reader(box,p,html){
 async function detail(p,token){
  const box=$('reading');box.hidden=false;box.dir='auto';box.lang=p.language;
  $('heading').textContent=p.title;document.title=p.title+' · Al Ilm';
- link(box,t[30],'#books');
+ if(p.slug==='mohsin-khan')link(box,t[5]+' · Mohsin Khan','#about');else link(box,t[30],'#books');
  if(p.cover){const img=node(box,'img',undefined,'cover');img.src=local(p.cover);img.alt=''}
  for(const value of [p.subtitle,[p.author,p.edition,p.publication_details,p.category].filter(Boolean).join(' · '),p.description])if(value)node(box,'p',value);
  const controls=node(box,'div',undefined,'controls');saveButton(controls,p);
@@ -157,7 +157,15 @@ async function detail(p,token){
 }
 function render(){
  if(!data)return;
- view++;window.onscroll=null;document.title='Al Ilm · العلم';
+ view++;window.onscroll=null;const writer=$('writer'),profile=data.profile;
+ writer.hidden=!profile?.name;
+ if(!writer.hidden){
+ writer.querySelector('small').textContent=({en:'Writer',ar:'الكاتب',ur:'مصنف'})[language];
+ writer.querySelector('bdi').textContent=profile.name;
+ const art=writer.querySelector('img');art.hidden=!profile.artwork;
+ if(profile.artwork)art.src=local(profile.artwork);
+ }
+ document.title=['Al Ilm · العلم',profile?.name].filter(Boolean).join(' | ');
  const hash=location.hash.slice(1),page=tabs.includes(hash)?hash==='home'?'all':hash:'books';
  const term=normalized($('query').value.trim()),lang=$('language').value,subject=$('subject').value;
  for(const id of ['results','profile','reading','sections','resume'])$(id).replaceChildren();
@@ -169,9 +177,15 @@ function render(){
  if(page==='about'){
  const p=data.profile;const box=$('profile');
  if(!p){box.textContent=t[20];return}
- for(const k of ['name','biography','education','academic_interests','contributions','research_interests'])if(p[k])node(box,k==='name'?'h3':'p',p[k]);
+ if(p.artwork){const img=node(box,'img',undefined,'art');img.src=local(p.artwork);img.alt='A teacher and student reading together'}
+ if(p.name)node(box,'h3',p.name);
+ if(p.biography)for(const part of p.biography.split('\n\n')){
+ const verse=part.endsWith('— علامہ محمد اقبال، شکوہ');
+ const el=node(box,verse?'blockquote':'p',part);el.dir='auto';if(verse)el.lang='ur';
+ }
+ for(const k of ['education','academic_interests','contributions','research_interests'])if(p[k])node(box,k==='name'?'h3':'p',p[k]);
  if(p.contact)link(node(box,'p'),p.contact,'mailto:'+p.contact);
- for(const a of (p.official_links||'').split(/\r?\n/))if(a.startsWith('https://'))link(node(box,'p'),a,a);
+ for(const a of (p.official_links||'').split(/\r?\n/))if(a.startsWith('https://'))link(node(box,'p'),a.startsWith('https://www.facebook.com/')?'Facebook ↗':a,a);
  return;
  }
  for(const k of ['books','articles','audio','video','news','all','saved']){

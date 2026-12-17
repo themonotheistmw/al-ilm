@@ -1,7 +1,7 @@
 'use strict';
-const shell='alilm-shell-v2.1',content='alilm-content-v2';
+const shell='alilm-shell-v2.2',content='alilm-content-v2';
 const base=self.registration.scope;
-const files=['./','index.html','library.js','style.css','mark.svg','catalog.json','manifest.webmanifest','privacy/'];
+const files=['./','index.html','library.js','style.css','mark.svg','reading.jpg','catalog.json','manifest.webmanifest','privacy/'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(shell);
  await cache.addAll(files.map(path=>new URL(path,base).href));
